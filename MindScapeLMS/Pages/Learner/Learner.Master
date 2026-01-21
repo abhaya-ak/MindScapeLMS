@@ -1,0 +1,55 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Learner.master.cs" Inherits="MindScapeLMS.Pages.Learner.Learner" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>MindScape - Learner Panel</title>
+    <link href="~/Assets/css/main.css" rel="stylesheet" />
+    <link href="~/Assets/css/learner.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+
+        <!-- Header -->
+        <header class="learner-header">
+            <div class="container">
+                <div class="logo">
+                    <img src="/Assets/logo/logo.png" alt="MindScape Logo" class="logo-image" runat="server" />
+<h1>MindScape</h1>
+                </div>
+                <div class="user-info">
+                    <span>Learner: <asp:Label ID="lblLearnerName" runat="server" /></span>
+                    <asp:Button ID="btnLogout" Text="Logout" CssClass="btn-logout" OnClick="btnLogout_Click" runat="server" />
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <div class="learner-container">
+            <aside class="sidebar">
+                <ul>
+                    <li><a href="../Learner/Dashboard.aspx">Dashboard</a></li>
+                    <li><a href="../Learner/MyModule.aspx">My Courses</a></li>
+                    <li><a href="../Learner/MyMoodLog.aspx">My Mood Log</a></li>
+                    <li><a href="../Learner/MyQuiz.aspx">My Quizzes</a></li>
+                    <li><a href="../Learner/ExploreResources.aspx">Resources</a></li>
+                <!--    <li><a href="../Learner/Announcements.aspx">Announcements</a></li>-->
+                    <li><a href="../Learner/MyProfile.aspx">My Profile</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="learner-content">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 MindScape Learner Panel</p>
+        </footer>
+
+    </form>
+</body>
+</html>

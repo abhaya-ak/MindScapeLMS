@@ -1,0 +1,93 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.master.cs" Inherits="MindScapeLMS.Pages.Admin.Admin" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>MindScape - Admin Panel</title>
+    <link href="~/Assets/css/main.css" rel="stylesheet" />
+    <link href="~/Assets/css/admin.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-container">
+                <div class="logo">
+                    <img class="logo-icon" src="../../Assets/logo/logo.png"></img>
+                    <h1>MindScape <span class="admin-label">Admin</span></h1>
+                </div>
+                <div class="user-info">
+                    <span class="greeting">Hello, <asp:Label ID="lblAdminName" runat="server" /></span>
+                    <asp:Button ID="btnLogout" Text="Logout" OnClick="btnLogout_Click" CssClass="btn-logout" runat="server" />
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <div class="admin-container">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <nav>
+                    <ul class="nav-menu">
+                        <li>
+                            <a href="../Admin/AdminDashboard.aspx" class="nav-item">
+                                <span class="nav-icon">🏠</span>
+                                <span class="nav-text">Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../Admin/ManageUsers.aspx" class="nav-item">
+                                <span class="nav-icon">👥</span>
+                                <span class="nav-text">Manage Users</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../Admin/ManageModules.aspx" class="nav-item">
+                                <span class="nav-icon">📚</span>
+                                <span class="nav-text">Manage Modules</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../Admin/ManageQuizzes.aspx" class="nav-item">
+                                <span class="nav-icon">📝</span>
+                                <span class="nav-text">Manage Quizzes</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../Admin/UserQuizReview.aspx" class="nav-item">
+                                <span class="nav-icon">📊</span>
+                                <span class="nav-text">Quiz Reviews</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../Admin/ManageResources.aspx" class="nav-item">
+                                <span class="nav-icon">📂</span>
+                                <span class="nav-text">Resources</span>
+                            </a>
+                        </li>
+                        <!--
+                            <li>
+                            <a href="../Admin/ManageAnnouncements.aspx" class="nav-item">
+                                <span class="nav-icon">📢</span>
+                                <span class="nav-text">Announcements</span>
+                            </a>
+                        </li>
+                        -->
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="admin-footer">
+            <p>© 2025 MindScape Admin Panel</p>
+        </footer>
+    </form>
+</body>
+</html>

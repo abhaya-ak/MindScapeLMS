@@ -1,0 +1,383 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Public.master.cs" Inherits="MindScapeLMS.Pages.Public.Public" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MindScape - Your Emotional Intelligence Companion</title>
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="~/Assets/css/main.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FFFFFF;
+            color: #2D2D2D;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        header .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            height: 100;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-image {
+            transform: scale(1.2); /* visual scale */
+            max-height: 90px;
+            object-fit: contain;
+        }
+
+        .logo h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #1A1A1A;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #7C5DFA 0%, #5B3DCB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        header nav ul li a {
+            color: #525252;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+            color: #7C5DFA;
+            background: #F8F9FF;
+        }
+
+        .btn-login {
+            border: 2px solid #E5E5E5 !important;
+            color: #1A1A1A !important;
+            background: transparent !important;
+        }
+
+        .btn-login:hover {
+            border-color: #7C5DFA !important;
+            color: #7C5DFA !important;
+            background: #F8F9FF !important;
+        }
+
+        .btn-register {
+            background: #7C5DFA !important;
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(124, 93, 250, 0.3);
+            border: 2px solid #7C5DFA !important;
+        }
+
+        .btn-register:hover {
+            background: #6445E0 !important;
+            border-color: #6445E0 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(124, 93, 250, 0.4);
+        }
+
+        /* Main Content */
+        main {
+            min-height: calc(100vh - 160px);
+        }
+
+        /* Footer Styles */
+        footer {
+            background: #F8F9FF;
+            padding: 80px 40px 30px;
+            margin-top: 100px;
+            border-top: 1px solid #E5E5E5;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #1A1A1A;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #7C5DFA 0%, #5B3DCB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-brand p {
+            color: #525252;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 350px;
+        }
+
+        .footer-section h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #1A1A1A;
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul li a {
+            color: #525252;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-section ul li a:hover {
+            color: #7C5DFA;
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #E5E5E5;
+            color: #737373;
+            font-size: 14px;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #1A1A1A;
+            padding: 8px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            header .header-container {
+                padding: 20px 24px;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            header nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                display: none;
+            }
+
+            header nav.active {
+                display: block;
+            }
+
+            header nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            header nav ul li a {
+                display: block;
+                width: 100%;
+                text-align: center;
+                padding: 15px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .logo h1 {
+                font-size: 22px;
+            }
+
+            .logo-image {
+                width: 35px;
+                height: 35px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .logo h1 {
+                font-size: 24px;
+            }
+
+            header .header-container {
+                padding: 16px 20px;
+            }
+
+            footer {
+                padding: 60px 24px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Header -->
+        <header>
+            <div class="header-container">
+                <a href="/Pages/Public/HomePage.aspx" class="logo">
+                    <img src="/Assets/logo/logo.png" alt="MindScape Logo" class="logo-image" runat="server" />
+                    <h1>MindScape</h1>
+                </a>
+                <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="/Pages/Public/HomePage.aspx">Home</a></li>
+                        <li><a href="/Pages/Public/ExploreVisitorModules.aspx">Modules</a></li>
+                        <li><a href="/Pages/Public/About.aspx">About</a></li>
+                        <li><a href="/Pages/Public/Login.aspx" class="btn-login">Login</a></li>
+                        <li><a href="/Pages/Public/Register.aspx" class="btn-register">Register</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <h2>MindScape</h2>
+                    <p>Your Emotional Intelligence Learning Platform. Master self-awareness, empathy, and emotional growth through structured courses and tools.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/Pages/Public/HomePage.aspx">Home</a></li>
+                        <li><a href="/Pages/Public/ExploreVisitorModules.aspx">Modules</a></li>
+                        
+                        <li><a href="/Pages/Public/About.aspx">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Mental Health Helplines</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 MindScape. Made to improve emotional wellbeing.</p>
+            </div>
+        </footer>
+    </form>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function (event) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            if (nav.classList.contains('active') && !nav.contains(event.target) && !toggle.contains(event.target)) {
+                nav.classList.remove('active');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu after clicking
+                    const nav = document.getElementById('mainNav');
+                    nav.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
